@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@200;300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --obsidian: #0B1020;
+  --slate: #1A2138;
+  --champagne: #C9A876;
+  --champagne-light: #E6CB95;
+  --champagne-lighter: #F2DDB0;
+  --champagne-dark: #A8895B;
+  --ivory: #F5F1E8;
+  --mist: #8B92A8;
+  --hairline: rgba(201, 168, 118, 0.25);
+  --hairline-dim: rgba(201, 168, 118, 0.12);
+  --glow-champagne: rgba(201, 168, 118, 0.2);
+  --cursor-size: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--obsidian);
+  color: var(--ivory);
+  scroll-behavior: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--obsidian);
+  color: var(--ivory);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── Selection ─────────────────────────────────────── */
+::selection {
+  background: rgba(201, 168, 118, 0.25);
+  color: var(--champagne-light);
+}
+
+/* ─── Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--champagne-dark);
+  border-radius: 2px;
+}
+
+/* ─── Typography helpers ─────────────────────────────── */
+.font-display {
+  font-family: 'Cormorant Garamond', 'Playfair Display', 'Times New Roman', serif;
+}
+
+.text-gradient-champagne {
+  background: linear-gradient(135deg, #E6CB95 0%, #C9A876 50%, #A8895B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-ivory {
+  background: linear-gradient(180deg, #F5F1E8 0%, #8B92A8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Glass morphism ─────────────────────────────────── */
+.glass {
+  background: rgba(26, 33, 56, 0.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--hairline);
+}
+
+.glass-light {
+  background: rgba(26, 33, 56, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--hairline-dim);
+}
+
+.glass-dark {
+  background: rgba(11, 16, 32, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--hairline-dim);
+}
+
+/* ─── Noise texture overlay ──────────────────────────── */
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ─── Glow effects ───────────────────────────────────── */
+.glow-champagne {
+  box-shadow:
+    0 0 40px rgba(201, 168, 118, 0.15),
+    0 0 80px rgba(201, 168, 118, 0.08),
+    0 0 120px rgba(201, 168, 118, 0.04);
+}
+
+.glow-champagne-hover:hover {
+  box-shadow:
+    0 0 30px rgba(201, 168, 118, 0.25),
+    0 0 60px rgba(201, 168, 118, 0.12),
+    0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.glow-text-champagne {
+  text-shadow:
+    0 0 40px rgba(201, 168, 118, 0.5),
+    0 0 80px rgba(201, 168, 118, 0.25);
+}
+
+/* ─── Hairline border ────────────────────────────────── */
+.border-hairline {
+  border-color: var(--hairline);
+}
+
+/* ─── Animated border gradient ───────────────────────── */
+.border-gradient-champagne {
+  position: relative;
+}
+.border-gradient-champagne::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(230,203,149,0.6), rgba(201,168,118,0.2), rgba(168,137,91,0.6));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ─── Magnetic button base ───────────────────────────── */
+.magnetic-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ─── Section divider ────────────────────────────────── */
+.divider-champagne {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+}
+
+/* ─── Label style ────────────────────────────────────── */
+.label {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  font-weight: 500;
+}
+
+/* ─── Scroll indicator ───────────────────────────────── */
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(6px); opacity: 0.5; }
+}
+.scroll-bounce {
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+/* ─── Parallax layer ─────────────────────────────────── */
+.will-change-transform {
+  will-change: transform;
+}
+
+/* ─── Custom cursor ──────────────────────────────────── */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  background: var(--champagne);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: screen;
+  transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(201, 168, 118, 0.4);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+}
+
+/* ─── Marquee ────────────────────────────────────────── */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+/* ─── Focus visible ──────────────────────────────────── */
+:focus-visible {
+  outline: 1px solid var(--champagne);
+  outline-offset: 4px;
+}
+
+/* ─── Hide scrollbar but keep scroll ────────────────── */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── Mesh gradient orbs ─────────────────────────────── */
+.orb {
+  border-radius: 50%;
+  filter: blur(80px);
+  position: absolute;
+  pointer-events: none;
+}
+
+.orb-champagne {
+  background: radial-gradient(circle, rgba(201,168,118,0.18) 0%, transparent 70%);
+}
+
+.orb-slate {
+  background: radial-gradient(circle, rgba(26,33,56,0.8) 0%, transparent 70%);
+}
+
+/* ─── Hover lift ──────────────────────────────────────── */
+.hover-lift {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+}

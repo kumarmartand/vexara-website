@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Vexara icon mark">
+  <defs>
+    <linearGradient id="goldI" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6CB95"/>
+      <stop offset="50%" stop-color="#C9A876"/>
+      <stop offset="100%" stop-color="#A8895B"/>
+    </linearGradient>
+    <linearGradient id="goldIEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2DDB0"/>
+      <stop offset="100%" stop-color="#B8975F"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="400" fill="#0B1020"/>
+
+  <g transform="translate(90,80)">
+    <!-- Left blade -->
+    <path d="M 0 0 L 36 0 L 110 175 L 92 215 Z" fill="url(#goldI)"/>
+    <!-- Right blade -->
+    <path d="M 184 0 L 220 0 L 128 215 L 110 175 Z" fill="url(#goldIEdge)"/>
+    <!-- Apex highlight -->
+    <path d="M 92 215 L 110 175 L 128 215 L 110 222 Z" fill="#F2DDB0"/>
+    <!-- Top connecting bar -->
+    <rect x="0" y="-14" width="220" height="6" fill="#C9A876"/>
+    <!-- Inner negative-space accent line -->
+    <path d="M 50 12 L 110 152 L 170 12" fill="none" stroke="#0B1020" stroke-width="3" opacity="0.45"/>
+  </g>
+</svg>

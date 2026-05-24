@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-label="Vexara primary logo">
+  <defs>
+    <linearGradient id="goldP" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6CB95"/>
+      <stop offset="50%" stop-color="#C9A876"/>
+      <stop offset="100%" stop-color="#A8895B"/>
+    </linearGradient>
+    <linearGradient id="goldEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2DDB0"/>
+      <stop offset="100%" stop-color="#B8975F"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="400" fill="#0B1020"/>
+
+  <!-- V monogram -->
+  <g transform="translate(160,90)">
+    <path d="M 0 0 L 36 0 L 110 175 L 92 215 Z" fill="url(#goldP)"/>
+    <path d="M 184 0 L 220 0 L 128 215 L 110 175 Z" fill="url(#goldEdge)"/>
+    <path d="M 92 215 L 110 175 L 128 215 L 110 222 Z" fill="#F2DDB0"/>
+    <rect x="0" y="-14" width="220" height="6" fill="#C9A876"/>
+    <path d="M 50 12 L 110 152 L 170 12" fill="none" stroke="#0B1020" stroke-width="3" opacity="0.45"/>
+  </g>
+
+  <!-- Wordmark VEXARA -->
+  <g transform="translate(460,210)" fill="#F5F1E8" font-family="'Cormorant Garamond','Playfair Display','Times New Roman',serif" font-weight="500" letter-spacing="14">
+    <text x="0" y="0" font-size="72">VEXARA</text>
+  </g>
+
+  <!-- Tagline -->
+  <g transform="translate(462,252)">
+    <line x1="0" y1="0" x2="60" y2="0" stroke="#C9A876" stroke-width="1.5"/>
+    <text x="76" y="5" fill="#8B92A8" font-family="'Inter','Helvetica',sans-serif" font-size="13" letter-spacing="6">INTELLIGENCE, REFINED</text>
+  </g>
+</svg>

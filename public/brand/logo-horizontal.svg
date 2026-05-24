@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 240" role="img" aria-label="Vexara horizontal logo">
+  <defs>
+    <linearGradient id="goldH" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6CB95"/>
+      <stop offset="50%" stop-color="#C9A876"/>
+      <stop offset="100%" stop-color="#A8895B"/>
+    </linearGradient>
+    <linearGradient id="goldHEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2DDB0"/>
+      <stop offset="100%" stop-color="#B8975F"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1100" height="240" fill="#0B1020"/>
+
+  <!-- V monogram -->
+  <g transform="translate(90,50) scale(0.6)">
+    <path d="M 0 0 L 36 0 L 110 175 L 92 215 Z" fill="url(#goldH)"/>
+    <path d="M 184 0 L 220 0 L 128 215 L 110 175 Z" fill="url(#goldHEdge)"/>
+    <path d="M 92 215 L 110 175 L 128 215 L 110 222 Z" fill="#F2DDB0"/>
+    <rect x="0" y="-14" width="220" height="6" fill="#C9A876"/>
+    <path d="M 50 12 L 110 152 L 170 12" fill="none" stroke="#0B1020" stroke-width="3" opacity="0.45"/>
+  </g>
+
+  <!-- Vertical divider -->
+  <line x1="260" y1="70" x2="260" y2="180" stroke="#C9A876" stroke-width="1" opacity="0.5"/>
+
+  <!-- Wordmark -->
+  <g transform="translate(300,150)" fill="#F5F1E8" font-family="'Cormorant Garamond','Playfair Display','Times New Roman',serif" font-weight="500" letter-spacing="12">
+    <text x="0" y="0" font-size="60">VEXARA</text>
+  </g>
+</svg>
